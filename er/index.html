@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>永恆輪迴 配裝器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../">‹ Game Tool Portal</a>
+  <h1>永恆輪迴 配裝器</h1>
+  <span id="ver" class="sub"></span>
+  <button id="reload" class="btn" title="重新抓取 DAK.GG 最新資料">更新資料</button>
+</header>
+<div id="msg" class="msg" role="status">載入裝備資料中…</div>
+<div class="wrap" id="app" hidden>
+  <aside class="build">
+    <section class="who">
+      <button id="pickChar" class="portrait" title="選擇角色"></button>
+      <div class="whoInfo">
+        <button id="charName" class="charName"></button>
+        <div id="weapons" class="chips"></div>
+        <label class="rng">等級 <input type="range" id="lv" min="1" max="20"><output id="lvO"></output></label>
+        <label class="rng">武器熟練度 <input type="range" id="ml" min="1" max="20"><output id="mlO"></output></label>
+      </div>
+    </section>
+    <section>
+      <div id="slots" class="slots"></div>
+      <div class="acts">
+        <button class="btn main" id="recPick" title="各部位選擇率最高的裝備">人氣配裝</button>
+        <button class="btn main" id="recWin" title="同部位占比 5% 以上中勝率最高的裝備；越晚成形的裝備勝率天生偏高，僅供參考">高勝率配裝</button>
+        <button class="btn" id="clear">清空</button>
+        <button class="btn" id="share">複製分享連結</button>
+      </div>
+    </section>
+    <section>
+      <div class="secHead"><h2>能力值</h2>
+        <button class="btn sm" id="base">設為比較基準</button>
+        <button class="btn sm" id="baseX" hidden>取消比較</button></div>
+      <div id="adapt" class="adapt" hidden>自適應能力
+        <span class="chips" id="adaptC"></span></div>
+      <table id="stats" class="stats"></table>
+    </section>
+  </aside>
+  <main>
+    <nav class="tabs" id="tabs">
+      <button data-t="items">裝備庫</button><button data-t="fx">裝備特效</button><button data-t="mat">材料與路線</button><button data-t="saved">我的配裝</button>
+    </nav>
+    <section id="t-items">
+      <div class="chips slotTabs" id="slotTabs"></div>
+      <div class="filters">
+        <input type="search" id="q" placeholder="搜尋名稱或效果，例如：護盾、減少治癒">
+        <select id="sort" aria-label="排序"></select>
+      </div>
+      <div class="chips" id="grades"></div>
+      <div class="chips" id="statF"></div>
+      <div id="count" class="sub"></div>
+      <div id="list" class="list"></div>
+    </section>
+    <section id="t-fx" hidden></section>
+    <section id="t-mat" hidden></section>
+    <section id="t-saved" hidden></section>
+  </main>
+</div>
+<footer>資料與圖片來自 <a href="https://dak.gg/er?hl=zh-TW" target="_blank" rel="noopener">DAK.GG</a>，選擇率與勝率為其近 7 日鑽石以上排位統計。能力值依公開數據試算，不含潛能、技能與裝備特效，實際數值以遊戲內為準。Eternal Return © Nimble Neuron。</footer>
+<div id="tip" class="tip" hidden></div>
+<dialog id="dlg">
+  <div class="dlgHead"><input type="search" id="cq" placeholder="搜尋角色"><button class="btn" id="dlgX">關閉</button></div>
+  <div id="chars" class="chars"></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

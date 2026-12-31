@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Tool Portal</title>
+<style>
+  :root{--bg:#f3f4f8;--card:#fff;--text:#1d2130;--sub:#6b7085;--line:#e3e5ee;--accent:#0f766e}
+  @media (prefers-color-scheme: dark){:root{--bg:#14161d;--card:#1f2230;--text:#eceef5;--sub:#9aa0b5;--line:#2e3244;--accent:#14857b}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  header{max-width:1100px;margin:0 auto;padding:40px 16px 8px}
+  h1{margin:0;font-size:28px;letter-spacing:.5px}
+  header p{margin:6px 0 0;color:var(--sub)}
+  main{max-width:1100px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+  .logo{display:flex;align-items:center;justify-content:center;height:150px;padding:20px;background:var(--fb);text-decoration:none;font-size:30px;font-weight:800;letter-spacing:2px;color:#fff;text-align:center}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body h2{margin:0;font-size:18px}
+  .body .desc{margin:0;color:var(--sub);font-size:14px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .links a{text-decoration:none;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--text)}
+  .links a.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .links a:hover{filter:brightness(1.1)}
+  footer{text-align:center;color:var(--sub);font-size:12px;padding:0 16px 32px}
+  footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Game Tool Portal</h1>
+  <p>遊戲輔助工具一覽</p>
+</header>
+<main>
+
+  <!-- 新增工具：複製一個 section，改 href、名稱與說明；--fb 是標題底色 -->
+  <section class="card">
+    <a class="logo" style="--fb:linear-gradient(135deg,#0d1d24,#1f6f74)" href="er/">ETERNAL RETURN</a>
+    <div class="body">
+      <h2>永恆輪迴</h2>
+      <p class="desc">選角色與五件裝備試算能力值，附人氣／高勝率配裝、裝備比較、材料與跑圖路線</p>
+      <div class="links">
+        <a class="main" href="er/">配裝器</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>其他入口：<a href="https://relax100002000.github.io/mobilegame_portal/">Mobile Game Portal</a>・<a href="https://relax100002000.github.io/deckeditor_portal/">Deck Builder Portal</a>。著作權屬各權利人所有。</footer>
+</body>
+</html>
