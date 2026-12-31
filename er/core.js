@@ -103,7 +103,8 @@ window.ER = (() => {
     };
     for (const k of ['終極技能冷卻縮減', '戰術技能冷卻縮減']) if (S(k)) out[k] = S(k);
     for (const k in sum) if (!known.includes(k)) out[k] = sum[k];
-    return { out, mode, hasAdapt: adapt.length > 0, saP, note: { '冷卻縮減': cd(S('冷卻縮減')), '防禦力': cd(def) } };
+    const x = { ap: out['攻擊力'], bap: out['攻擊力'] - baseAp, sa: out['技能增幅'], hp, bhp: S('體力上限'), def, crit: out['暴擊率%'], ba: out['普攻增幅%'], lv, pen: S('防禦穿透'), penP: S('防禦穿透%'), cdr: S('冷卻縮減'), ucdr: S('終極技能冷卻縮減') };   // 技能倍率用
+    return { out, x, mode, hasAdapt: adapt.length > 0, saP, note: { '冷卻縮減': cd(S('冷卻縮減')), '防禦力': cd(def) } };
   }
 
   /* 某角色＋武器的各部位統計，share＝同部位占比 */

@@ -45,7 +45,7 @@
   </aside>
   <main>
     <nav class="tabs" id="tabs">
-      <button data-t="items">裝備庫</button><button data-t="fx">裝備特效</button><button data-t="mat">材料與路線</button><button data-t="saved">我的配裝</button>
+      <button data-t="items">裝備庫</button><button data-t="sk">技能</button><button data-t="skin">造型</button><button data-t="fx">裝備特效</button><button data-t="mat">材料與路線</button><button data-t="saved">我的配裝</button>
     </nav>
     <section id="t-items">
       <div class="chips slotTabs" id="slotTabs"></div>
@@ -58,12 +58,14 @@
       <div id="count" class="sub"></div>
       <div id="list" class="list"></div>
     </section>
+    <section id="t-sk" hidden></section>
+    <section id="t-skin" hidden></section>
     <section id="t-fx" hidden></section>
     <section id="t-mat" hidden></section>
     <section id="t-saved" hidden></section>
   </main>
 </div>
-<footer>資料與圖片來自 <a href="https://dak.gg/er?hl=zh-TW" target="_blank" rel="noopener">DAK.GG</a>，選擇率與勝率為其近 7 日鑽石以上排位統計。能力值依公開數據試算，不含潛能、技能與裝備特效，實際數值以遊戲內為準。Eternal Return © Nimble Neuron。</footer>
+<footer>資料與圖片來自 <a href="https://dak.gg/er?hl=zh-TW" target="_blank" rel="noopener">DAK.GG</a>，選擇率與勝率為其近 7 日鑽石以上排位統計。能力值與技能數值依公開數據試算，不含潛能與裝備特效，實際數值以遊戲內為準。技能倍率來自 <a href="https://github.com/PueSeul/eternal-return-item-efficiency" target="_blank" rel="noopener">PueSeul</a> 整理的 <a href="https://namu.wiki/" target="_blank" rel="noopener">나무위키</a> 資料（CC BY-NC-SA 2.0 KR）。Eternal Return © Nimble Neuron。</footer>
 <div id="tip" class="tip" hidden></div>
 <dialog id="dlg">
   <div class="dlgHead"><input type="search" id="cq" placeholder="搜尋角色"><button class="btn" id="dlgX">關閉</button></div>
@@ -71,6 +73,7 @@
 </dialog>
 <div id="toast" class="toast" role="status"></div>
 <script src="core.js"></script>
+<script src="skills.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

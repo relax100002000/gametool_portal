@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dota 2 配裝器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../">‹ Game Tool Portal</a>
+  <h1>Dota 2 配裝器</h1>
+  <span id="ver" class="sub"></span>
+  <button id="reload" class="btn" title="重新抓取最新數值與統計">更新資料</button>
+</header>
+<div id="msg" class="msg" role="status">載入道具資料中…</div>
+<div class="wrap" id="app" hidden>
+  <aside class="build">
+    <section>
+      <div class="who">
+        <button id="pickChar" class="portrait" title="選擇英雄"></button>
+        <div class="whoInfo"><button id="charName" class="charName"></button><div id="attrs" class="attrs"></div></div>
+      </div>
+      <div style="display:grid;gap:7px;margin-top:10px">
+        <label class="rng">等級 <input type="range" id="lv" min="1" max="30"><output id="lvO"></output></label>
+        <label class="rng" title="每級全屬性 +2">屬性強化 <input type="range" id="ab" min="0" max="7"><output id="abO"></output></label>
+      </div>
+    </section>
+    <section>
+      <div id="slots" class="slots"></div>
+      <div class="tot"><span>六格總價</span><span class="gold" id="cost"></span></div>
+      <div class="opts">
+        <div class="chips" id="selBox" hidden>動力鞋：<span class="chips" id="selC"></span></div>
+        <label class="chk"><input type="checkbox" id="moon">已食用月痕之凝（攻速 +60）</label>
+      </div>
+      <div class="acts">
+        <button class="btn main" id="rec" title="職業比賽中後期最常見的成品">熱門六格</button>
+        <button class="btn" id="clear">清空</button>
+        <button class="btn" id="share">複製分享連結</button>
+      </div>
+    </section>
+    <section>
+      <div class="secHead"><h2>能力值</h2>
+        <button class="btn sm" id="base">設為比較基準</button>
+        <button class="btn sm" id="baseX" hidden>取消比較</button></div>
+      <table id="stats" class="stats"></table>
+    </section>
+  </aside>
+  <main>
+    <nav class="tabs" id="tabs">
+      <button data-t="items">道具庫</button><button data-t="pop">熱門出裝</button><button data-t="sk">技能</button><button data-t="skin">造型</button><button data-t="fx">道具效果</button><button data-t="agh">神杖・魔晶</button><button data-t="mat">合成</button><button data-t="saved">我的配裝</button>
+    </nav>
+    <section id="t-items">
+      <div class="chips" id="kinds"></div>
+      <div class="filters">
+        <input type="search" id="q" placeholder="搜尋中英文名稱或效果，例如：BKB、驅散、manta">
+        <select id="sort" aria-label="排序"></select>
+      </div>
+      <div class="chips" id="statF"></div>
+      <div id="count" class="sub"></div>
+      <div id="list" class="list"></div>
+    </section>
+    <section id="t-pop" hidden></section><section id="t-sk" hidden></section><section id="t-skin" hidden></section><section id="t-fx" hidden></section><section id="t-agh" hidden></section><section id="t-mat" hidden></section><section id="t-saved" hidden></section>
+  </main>
+</div>
+<footer>數值：<a href="https://github.com/odota/dotaconstants" target="_blank" rel="noopener">OpenDota dotaconstants</a>。出裝統計：<a href="https://www.opendota.com/" target="_blank" rel="noopener">OpenDota</a> 職業比賽。中文與圖片：<a href="https://www.dota2.com/?l=tchinese" target="_blank" rel="noopener">dota2.com</a>。造型清單：<a href="https://dota2.fandom.com/" target="_blank" rel="noopener">Dota 2 Wiki</a>（CC BY-SA）。能力值與技能數值為試算，不含天賦、靈氣對敵效果與主動效果。Dota 2 © Valve Corporation。</footer>
+<div id="tip" class="tip" hidden></div>
+<dialog id="dlg">
+  <div class="dlgHead"><input type="search" id="cq" placeholder="搜尋英雄（中英文）"><button class="btn" id="dlgX">關閉</button></div>
+  <div id="chars" class="chars"></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="data/dota.js"></script>
+<script src="core.js"></script>
+<script src="skills.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

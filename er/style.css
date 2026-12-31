@@ -93,3 +93,19 @@ footer{max-width:900px;margin:0 auto;padding:20px;text-align:center;color:var(--
 @media (max-width:980px){.wrap{grid-template-columns:minmax(0,1fr);padding:12px}.build{position:static;max-height:none;overflow:visible}}
 @media (max-width:480px){.filters{flex-wrap:wrap}.filters select{width:100%}.slots{gap:6px}.build>section{padding:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- 技能與造型 ---- */
+.tgt{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}.tgt input{width:92px;margin-left:6px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+.sks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:10px;align-items:start}
+.skc{background:var(--panel);border-radius:9px;padding:12px 14px;min-width:0}
+.skc header{display:flex;gap:11px;align-items:center;flex-wrap:wrap}.skc header img{width:44px;height:44px;border-radius:7px;background:var(--raise)}.skc header>div:nth-child(2){flex:1;min-width:130px}
+.key{margin-left:8px;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--sub)}
+.lvs{gap:4px}.lvs .chip{padding:2px 8px}
+.skd{font-size:13px;margin:9px 0 0}
+.skt{width:100%;border-collapse:collapse;margin-top:9px;font-size:14px}.skt th{font-size:12px;font-weight:400;color:var(--sub);text-align:right}
+.skt td{border-top:1px solid var(--line);padding:5px 0 5px 10px;text-align:right;font-variant-numeric:tabular-nums;vertical-align:top;white-space:nowrap}
+.skt td:first-child{padding-left:0;text-align:left;white-space:normal;width:60%}.skt small{display:block;color:var(--sub);font-size:12px;line-height:1.4}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.skins button{background:var(--panel);border:1px solid transparent;border-radius:10px;padding:0 0 9px;overflow:hidden;font-size:14px}
+.skins button:hover{border-color:var(--line)}.skins button.on{border-color:var(--acc)}
+.skins img{display:block;width:100%;aspect-ratio:336/266;object-fit:contain;background:var(--raise);margin-bottom:7px}
