@@ -1,0 +1,44 @@
+{
+  "id": "/gametool_portal/",
+  "name": "Game Tool Portal",
+  "short_name": "遊戲工具",
+  "description": "遊戲輔助工具：永恆輪迴配裝器、Dota 2 配裝器",
+  "lang": "zh-Hant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14161d",
+  "theme_color": "#0f2a30",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "永恆輪迴 配裝器",
+      "short_name": "永恆輪迴",
+      "url": "./er/"
+    },
+    {
+      "name": "Dota 2 配裝器",
+      "short_name": "Dota 2",
+      "url": "./dota2/"
+    }
+  ]
+}

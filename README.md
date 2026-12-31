@@ -14,3 +14,4 @@
   - `core.js` 能力值、`skills.js` 技能、`app.js` 畫面，配裝存在 localStorage `dota2_builds_v1`
   - 數值（dotaconstants、GameTracking）與熱門出裝（OpenDota）、技能數值（GameTracking）、造型清單（Dota 2 Wiki）即時抓取，快取 1 天；`data/dota.js` 是內建資料與繁中文字
   - 大改版後更新中文：`tools/export_zh_console.js` 匯出 → `python tools/build.py`
+- 可安裝成 App：`manifest.webmanifest`、`sw.js`、`icons/`。新增工具時把檔案加進 `sw.js` 的 `FILES`，並把 `CACHE` 版本加 1

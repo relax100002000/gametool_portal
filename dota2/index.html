@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2a30">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="遊戲工具">
 <title>Dota 2 配裝器</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -74,5 +79,6 @@
 <script src="core.js"></script>
 <script src="skills.js"></script>
 <script src="app.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(() => {});</script>
 </body>
 </html>

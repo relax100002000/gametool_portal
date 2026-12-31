@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2a30">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="遊戲工具">
 <title>Game Tool Portal</title>
 <style>
   :root{--bg:#f3f4f8;--card:#fff;--text:#1d2130;--sub:#6b7085;--line:#e3e5ee;--accent:#0f766e}
@@ -23,6 +28,10 @@
   .links a{text-decoration:none;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--text)}
   .links a.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
   .links a:hover{filter:brightness(1.1)}
+  #install{margin-top:14px;font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+  [hidden]{display:none!important}
+  dialog{max-width:420px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);padding:20px 22px;line-height:1.6}
+  dialog h3{margin:0}dialog button{font:inherit;padding:7px 16px;border-radius:8px;border:0;background:var(--accent);color:#fff}
   footer{text-align:center;color:var(--sub);font-size:12px;padding:0 16px 32px}
   footer a{color:var(--sub)}
 </style>
@@ -31,6 +40,7 @@
 <header>
   <h1>Game Tool Portal</h1>
   <p>遊戲輔助工具一覽</p>
+  <button id="install" type="button" hidden>安裝 App</button>
 </header>
 <main>
 
@@ -59,5 +69,23 @@
 
 </main>
 <footer>其他入口：<a href="https://relax100002000.github.io/mobilegame_portal/">Mobile Game Portal</a>・<a href="https://relax100002000.github.io/deckeditor_portal/">Deck Builder Portal</a>。著作權屬各權利人所有。</footer>
+<dialog id="how"></dialog>
+<script>
+(() => {
+  const btn = document.getElementById('install'), box = document.getElementById('how');
+  if (location.protocol !== 'https:' || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
+  let ask = null; btn.hidden = false;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+  addEventListener('appinstalled', () => { btn.hidden = true; });
+  btn.onclick = () => {
+    if (ask) { const p = ask; ask = null; p.prompt(); return; }
+    const ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+    const st = ios ? ['用 Safari 開啟這一頁', '點「分享」按鈕', '選「加入主畫面」，再點「新增」'] : android ? ['用 Chrome 開啟這一頁', '點右上角「⋮」選單', '選「安裝應用程式」或「加到主畫面」'] : ['用 Chrome 或 Edge 開啟這一頁', '點網址列右側的「安裝」圖示'];
+    box.innerHTML = '<h3>安裝 App</h3><ol>' + st.map(x => '<li>' + x + '</li>').join('') + '</ol>' + (android ? '<p>如果顯示「已安裝」，但主畫面沒有這個 App，請先移除舊的 Card Search，重新整理這一頁再安裝。</p>' : '') + '<button type="button">知道了</button>';
+    box.querySelector('button').onclick = () => box.close(); box.showModal();
+  };
+})();
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
